@@ -1,0 +1,43 @@
+# EditorConfig 文件 — 用于在不同编辑器/IDE 之间统一基本的代码风格设置
+# 更多信息: https://EditorConfig.org
+
+# 标记这是仓库最顶层的 EditorConfig 文件，编辑器遇到此项后将停止向上查找
+root = true
+
+############################################
+# 通用设置（应用于所有文件）
+############################################
+[*]
+# 缩进风格: 使用空格（可改为 'tab' 表示使用制表符）
+indent_style = space
+
+# 缩进宽度为 2 个空格。大多数前端项目使用 2 或 2/4，按团队约定调整
+indent_size = 2
+
+# 行结束符: CRLF（Windows 风格）。如果团队统一使用 Unix 风格，请设为 'lf'
+end_of_line = crlf
+
+# 文件编码: UTF-8，推荐统一为 UTF-8 以避免编码问题
+charset = utf-8
+
+# 是否修剪行尾空白: false 表示保留（例如在 Markdown 中可能需要尾随空格）
+# 若你希望在保存时自动删除多余空白，可改为 true
+trim_trailing_whitespace = false
+
+# 文件末尾是否强制以空行结尾（许多工具/规范建议为 true）
+insert_final_newline = true
+
+# 说明与建议：
+# - 这些设置是最小且常见的规范，目的是减少因编辑器差异导致的无意义 diff。
+# - 如果你的 CI 或团队有更严格的格式化（如 Prettier/ESLint），请以其规则为准，
+#   EditorConfig 主要负责编辑器层面的基础约束。
+
+############################################
+# HTML / Vue 文件专用设置
+############################################
+[*.{html,vue}]
+# HTML 标签的行长建议值（与 printWidth 保持一致有助于协作）
+max_line_length = 100
+
+# 在模板标签前后换行（提高多属性标签的可读性）
+insert_line_break = true
